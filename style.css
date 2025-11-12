@@ -1,0 +1,101 @@
+:root{
+  --bg:#0f1724;
+  --panel:#0b1220;
+  --accent:#06b6d4;
+  --btn:#111827;
+  --btn-light:#1f2937;
+  --text:#e6eef6;
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(180deg,var(--bg),#071023 120%);
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:20px;
+}
+
+.calculator-container{
+  width:100%;
+  max-width:420px;
+}
+
+.calculator{
+  background: linear-gradient(180deg,var(--panel), rgba(10,14,20,0.9));
+  border-radius:18px;
+  padding:18px;
+  box-shadow: 0 10px 30px rgba(3,7,18,0.6);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.display{
+  background:var(--glass);
+  border-radius:12px;
+  padding:18px;
+  font-size:2.2rem;
+  text-align:right;
+  min-height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  margin-bottom:14px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.keys{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:12px;
+}
+
+.btn{
+  background:linear-gradient(180deg,var(--btn),var(--btn-light));
+  border: none;
+  padding:18px;
+  font-size:1.1rem;
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow: 0 6px 12px rgba(2,6,12,0.6);
+  transition:transform .08s ease, box-shadow .08s;
+  color:var(--text);
+  user-select:none;
+}
+
+.btn:active{ transform: translateY(2px) scale(0.998); box-shadow:none; }
+
+.btn.op{
+  background: linear-gradient(180deg,var(--accent), #039fb0);
+  color:#042028;
+  font-weight:600;
+}
+
+.btn.func{
+  background:linear-gradient(180deg,#2b3946,#1f2b36);
+}
+
+.btn.equal{
+  grid-column:4 / 5;
+  grid-row:5 / 6;
+  height:100%;
+  padding:18px;
+}
+
+.zero{ grid-column: 1 / span 2; }
+
+.note{
+  margin-top:12px;
+  font-size:0.8rem;
+  color:rgba(230,238,246,0.7);
+  text-align:center;
+}
